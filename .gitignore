@@ -1,0 +1,12 @@
+# Private keys and cert bundles — never commit these
+certs/*.key
+certs/*.pfx
+
+# .NET build output
+bin/
+obj/
+
+# User-specific VS/Rider files
+.vs/
+*.user
+.idea/
