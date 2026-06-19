@@ -45,7 +45,11 @@ generate_client() {
 
     rm -f "$DIR/${NAME}.csr" "$DIR/${NAME}.ext"
 
+    THUMBPRINT=$(openssl x509 -in "$DIR/${NAME}.crt" -fingerprint -sha1 -noout | sed 's/.*=//' | tr -d ':')
     echo "  ${NAME}.pfx  — Client cert + key  (password: $PASSWORD)"
+    echo ""
+    echo "  Add to AllowedClients in MtlsServer/appsettings.json:"
+    echo "  { \"Name\": \"${NAME}\", \"Thumbprint\": \"${THUMBPRINT}\" }"
 }
 
 # --- Add a single named client and exit ---

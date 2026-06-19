@@ -1,4 +1,5 @@
 # Private keys and cert bundles — never commit these
+# ca.pfx is especially sensitive as it can be used to sign new trusted client certs
 certs/*.key
 certs/*.pfx
 
